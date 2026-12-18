@@ -1,0 +1,370 @@
+# 06 – Web Shell
+
+## 1. What is a Web Shell?
+
+A **Web Shell** is a malicious script or file placed on a web server that allows someone to execute commands or manage files through a web application.
+
+A web shell is usually written in a programming language supported by the web server, such as:
+
+- PHP
+- ASP
+- JSP
+- CGI scripts
+
+Web shells are commonly used by attackers after gaining unauthorized access to a web server.
+
+They may hide web shells inside existing web application directories, making them difficult to identify.
+
+### Simple Example
+
+Imagine a company has a website hosted on a Linux server.
+
+An attacker discovers a vulnerability in the website and manages to upload a malicious script.
+
+If the web server executes that script, the attacker may be able to interact with the server through a web browser.
+
+Depending on the permissions of the web server process, the attacker may be able to:
+
+- Execute system commands.
+- Read files.
+- Modify files.
+- Collect server information.
+- Access sensitive application data.
+
+This type of unauthorized access is called Web Shell access.
+
+## 2. How Does a Web Shell Work?
+
+A web shell generally involves three main components.
+
+### A. Web Server
+
+A web server is software that receives HTTP requests and provides web content to users.
+
+Examples:
+
+- Apache
+- Nginx
+- Microsoft IIS
+
+### B. Malicious Script
+
+A web shell is a script written in a language supported by the web server.
+
+For example, a PHP web shell may contain code that attempts to execute operating system commands.
+
+### C. HTTP Request
+
+An attacker may interact with a web shell by sending specially crafted HTTP requests.
+
+If the web server executes the script, the result may be returned in the HTTP response.
+
+### Web Shell Working Flow
+
+```text
+       Attacker
+           |
+           |
+      HTTP Request
+           |
+           |
+       Web Server
+           |
+           |
+       Web Shell
+           |
+           |
+    Command Execution
+           |
+           |
+     HTTP Response
+           |
+           |
+       Attacker
+```
+
+**Important:** A web shell does not automatically provide administrator or root access. It normally operates with the permissions of the web server process.
+
+## 3. Understanding PHP Web Shells
+
+### What is PHP?
+
+**PHP (Hypertext Preprocessor)** is a server-side scripting language commonly used to develop dynamic websites.
+
+PHP can interact with:
+
+- Files and directories.
+- Databases.
+- Web requests.
+- Server-side applications.
+- Operating system functions.
+
+Because PHP can interact with the server, attackers may misuse insecure PHP applications to execute unauthorized commands.
+
+### Example of a PHP Web Shell Concept
+
+Consider the following simplified PHP code:
+
+```php
+<?php
+if (isset($_GET['cmd'])) {
+    system($_GET['cmd']);
+}
+?>
+```
+
+This is an example of dangerous PHP code because it accepts a value from an HTTP GET parameter and passes it to a system command execution function.
+
+For safety, we will understand its behavior without deploying or using it as a remote command-execution script.
+
+### Understanding the Code
+
+| Code | Meaning |
+|---|---|
+| `<?php` | Starts a PHP code section |
+| `isset()` | Checks whether a variable or value is set |
+| `$_GET` | Reads values sent through HTTP GET parameters |
+| `cmd` | Name of the input parameter |
+| `system()` | Executes an operating system command |
+| `?>` | Ends the PHP code section |
+
+### Why Is This Code Dangerous?
+
+The application accepts user-controlled input and sends it directly to a command execution function.
+
+If an attacker can access this functionality, they may execute unauthorized commands on the server.
+
+This is an example of unsafe command execution.
+
+## 4. How Can a Web Shell Be Uploaded?
+
+A web shell may be placed on a server through different security weaknesses.
+
+Some common vulnerabilities include:
+
+### A. Unrestricted File Upload
+
+Unrestricted File Upload occurs when a web application does not properly control which files users can upload.
+
+For example, an application may allow users to upload images but fail to prevent the upload of executable server-side scripts.
+
+If the uploaded script is stored in a location where the web server can execute it, this may create a serious security risk.
+
+### B. File Inclusion Vulnerabilities
+
+File Inclusion vulnerabilities occur when an application loads files using unsafe user-controlled input.
+
+Depending on the vulnerability and server configuration, an attacker may cause unauthorized files or code to be included.
+
+### C. Command Injection
+
+Command Injection occurs when an application passes unsafe user input to an operating system command.
+
+An attacker may manipulate the input to execute commands that the application was not intended to run.
+
+### D. Unauthorized Access
+
+If an attacker gains access to a web server or its file system through another security weakness, they may be able to place a malicious script directly on the server.
+
+## 5. Existing Web Shell Examples
+
+Several web shells have been published online.
+
+The learning material mentions the following examples.
+
+### A. p0wny-shell
+
+p0wny-shell is a minimalistic, single-file PHP web shell.
+
+It is known for providing a simple interface for remote command execution.
+
+### B. b374k Shell
+
+b374k is a PHP-based web shell with additional features.
+
+Its features have included:
+
+- File management.
+- Command execution.
+- File browsing.
+- Other server management functions.
+
+### C. c99 Shell
+
+c99 is a well-known PHP web shell.
+
+It has historically provided multiple features for interacting with a compromised web server.
+
+These tools are examples of how web shells can provide different levels of functionality.
+
+**Security Note:** These are malicious tools when deployed without authorization. Do not upload or execute them on public websites or systems you do not own.
+
+## 6. Web Shell vs Reverse Shell vs Bind Shell
+
+These three concepts are related to remote access, but they work differently.
+
+| Feature | Web Shell | Reverse Shell | Bind Shell |
+|---|---|---|---|
+| Main Interface | Web browser / HTTP | Network shell connection | Network shell connection |
+| Connection Method | HTTP requests | Target connects back | Remote machine connects to target |
+| Main Component | Server-side script | Shell and network connection | Listening service and shell |
+| Common Technologies | PHP, ASP, JSP | Bash, Python, Netcat | Netcat and other utilities |
+| Common Risk | Unauthorized server control | Unauthorized remote access | Unauthorized remote access |
+
+### Main Difference
+
+- **Web Shell:** Provides interaction through a web application.
+- **Reverse Shell:** The target system initiates a connection back to another machine.
+- **Bind Shell:** The target system listens for an incoming connection.
+
+## 7. Why Are Web Shells Dangerous?
+
+Web shells can give attackers unauthorized access to a web server.
+
+The possible impact depends on the permissions of the web server process and the server's configuration.
+
+Some possible activities include:
+
+### A. Remote Command Execution
+
+An attacker may execute commands through the compromised web application.
+
+### B. File Management
+
+An attacker may try to read, modify, upload, or delete files.
+
+### C. Sensitive Data Access
+
+An attacker may attempt to access:
+
+- Configuration files.
+- Database credentials.
+- Application source code.
+- User information.
+- Server logs.
+
+### D. Persistence
+
+An attacker may use a web shell to maintain unauthorized access to a compromised server.
+
+### E. Further Network Access
+
+A compromised web server may become a starting point for accessing other systems on the internal network.
+
+This activity is related to pivoting.
+
+## 8. How Can Security Teams Detect Web Shells?
+
+Security professionals use several methods to identify web shells.
+
+### A. Monitor File Changes
+
+Monitor web application directories for unexpected files.
+
+For example, an unexpected PHP file inside an upload directory may require investigation.
+
+### B. Review Web Server Logs
+
+Web server logs can help identify unusual HTTP requests.
+
+Look for:
+
+- Unexpected requests to unknown PHP files.
+- Unusual query parameters.
+- Repeated requests to suspicious URLs.
+- Unexpected HTTP POST requests.
+
+### C. Monitor Process Activity
+
+Investigate web server processes that unexpectedly start command interpreters or other system utilities.
+
+For example, a web server process launching Bash or Python may require investigation.
+
+### D. Check File Integrity
+
+Compare web application files against trusted versions.
+
+Unexpected changes may indicate unauthorized modification.
+
+### E. Use File Scanning Tools
+
+Security tools can scan web directories for suspicious scripts and known malicious patterns.
+
+### F. Use Endpoint Detection and Response
+
+EDR tools can help identify suspicious process activity and connections initiated by web server processes.
+
+**Important:** A suspicious filename or HTTP request alone does not prove that a web shell is present. Always investigate the surrounding evidence.
+
+## 9. How to Prevent Web Shell Attacks
+
+Web administrators can follow these security practices.
+
+1. Validate uploaded file types.
+2. Do not trust file extensions alone.
+3. Store uploaded files outside executable web directories where possible.
+4. Disable script execution in upload directories.
+5. Apply proper file and directory permissions.
+6. Keep web applications and server software updated.
+7. Avoid passing user input directly to system command functions.
+8. Monitor unexpected file changes.
+9. Use a Web Application Firewall (WAF) where appropriate.
+10. Review web server logs regularly.
+
+## 10. Important Terms
+
+| Term | Meaning |
+|---|---|
+| Web Shell | A malicious script used to interact with a compromised web server |
+| PHP | A server-side scripting language |
+| ASP | Active Server Pages, a Microsoft server-side technology |
+| JSP | JavaServer Pages |
+| CGI | Common Gateway Interface |
+| Web Server | Software that handles HTTP requests |
+| HTTP GET | An HTTP method commonly used to request resources |
+| `$_GET` | PHP variable used to access GET parameters |
+| `system()` | PHP function that executes an operating system command |
+| Unrestricted File Upload | A weakness that allows unsafe file uploads |
+| File Inclusion | A vulnerability involving unsafe file loading |
+| Command Injection | A vulnerability that allows unintended command execution |
+| WAF | Web Application Firewall |
+| Persistence | Maintaining unauthorized access to a system |
+
+## 11. Knowledge Check
+
+1. What is a Web Shell?
+2. Which programming languages can be used to write web shells?
+3. What is PHP?
+4. How does a web shell communicate with a web server?
+5. What is the purpose of the PHP `$_GET` variable?
+6. What does the PHP `system()` function do?
+7. What is Unrestricted File Upload?
+8. How can a malicious script be uploaded to a vulnerable web application?
+9. What is p0wny-shell?
+10. What is b374k shell?
+11. What is c99 shell?
+12. What is the difference between a Web Shell and a Reverse Shell?
+13. Why are web shells dangerous?
+14. How can security teams detect web shells?
+15. How can administrators prevent web shell attacks?
+
+## 12. Key Takeaways
+
+- A web shell is a malicious script placed on a web server.
+- Web shells can be written in PHP, ASP, JSP, and other server-supported languages.
+- They can allow attackers to execute commands through HTTP requests.
+- Unrestricted File Upload is one possible way a web shell may be introduced.
+- p0wny-shell, b374k, and c99 are examples of known web shells.
+- Web shells may be used for remote command execution and unauthorized file access.
+- Security teams monitor file changes, web logs, and suspicious processes.
+- File upload validation and correct permissions help prevent web shell attacks.
+
+## Conclusion
+
+Web Shells are an important cybersecurity topic because they demonstrate how vulnerable web applications can expose server-side functionality to attackers.
+
+Understanding PHP, file upload vulnerabilities, command execution, and web server behavior helps security professionals identify and investigate web shell activity.
+
+Always practice web security testing in your own lab or an environment where you have permission.
+
+**Next Topic: 07 – Practical Tasks**
