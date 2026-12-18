@@ -21,17 +21,17 @@ By completing this module, you will learn:
 
 ## Module Structure
 
-| No. | Topic | File |
-|---|---|---|
-| 01 | Introduction to Shell | [01-Introduction-to-Shell.md](01-Introduction-to-Shell.md) |
-| 02 | Shell Overview | [02-Shell-Overview.md](02-Shell-Overview.md) |
-| 03 | Reverse Shell | [03-Reverse-Shell.md](03-Reverse-Shell.md) |
-| 04 | Bind Shell | [04-Bind-Shell.md](04-Bind-Shell.md) |
-| 05 | Shell Listeners | [05-Shell-Listeners.md](05-Shell-Listeners.md) |
-| 06 | Shell Payloads | [06-Shell-Payloads.md](06-Shell-Payloads.md) |
-| 07 | Web Shell | [07-Web-Shell.md](07-Web-Shell.md) |
-| 08 | Practical Tasks | [08-Practical-Task.md](08-Practical-Task.md) |
-| 09 | Conclusion | [09-Conclusion.md](09-Conclusion.md) |
+| No. | Topic |
+|---|---|
+| 01 | Introduction to Shell |
+| 02 | Shell Overview |
+| 03 | Reverse Shell | 
+| 04 | Bind Shell | 
+| 05 | Shell Listeners |
+| 06 | Shell Payloads | 
+| 07 | Web Shell |
+| 08 | Practical Tasks | 
+| 09 | Conclusion | 
 
 ## Prerequisites
 
