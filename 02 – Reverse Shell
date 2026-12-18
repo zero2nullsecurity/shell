@@ -1,0 +1,327 @@
+# 02 – Reverse Shell
+
+## 1. What is a Reverse Shell?
+
+A **Reverse Shell** is a type of remote shell connection in which the target system initiates a connection back to another machine.
+
+It is also known as a **Connect Back Shell**.
+
+In a normal remote connection, a client connects to a server. In a reverse shell, the connection starts from the target system and goes towards the machine waiting for the connection.
+
+In cybersecurity, reverse shells are studied during authorized penetration testing to understand remote access, network connections, and security weaknesses.
+
+### Simple Example
+
+Imagine two machines:
+
+- **Attacker Machine:** Kali Linux (testing machine).
+- **Target Machine:** A system used for an authorized security lab.
+
+In a reverse shell:
+
+1. The testing machine starts a listener.
+2. The target system initiates a connection to the testing machine.
+3. The listener receives the connection.
+4. If the connection provides shell access, commands can be executed on the target system.
+
+The important point is that the target system starts the connection.
+
+## 2. How Does a Reverse Shell Work?
+
+A reverse shell generally involves two main components.
+
+### A. Listener
+
+A listener is a program that waits for an incoming network connection on a particular port.
+
+In a reverse shell lab, the testing machine starts the listener.
+
+### B. Reverse Shell Payload
+
+A payload is a command or program designed to perform a particular action.
+
+In this context, a reverse shell payload attempts to connect the target system back to the listener and provide access to a command-line shell.
+
+The exact payload depends on the operating system, available tools, and testing environment.
+
+### Reverse Shell Connection Flow
+
+```text
+       Testing Machine                  Target Machine
+          (Kali Linux)                (Authorized Lab)
+
+        Netcat Listener
+          Port 443
+              |
+              | <----------------------|
+              |                        |
+              |                  Initiates Connection
+              |                        |
+              |----------------------->|
+              |
+        Connection Received
+              |
+        Shell Session
+```
+
+**Important:** The target system initiates the network connection towards the testing machine.
+
+## 3. Understanding Netcat (nc)
+
+**Netcat**, commonly called `nc`, is a network utility used to read and write data over network connections.
+
+It is useful for:
+
+- Testing network connectivity.
+- Connecting to TCP or UDP services.
+- Listening for incoming connections.
+- Sending and receiving network data.
+- Troubleshooting network services.
+
+In authorized security labs, Netcat is commonly used to demonstrate how a reverse shell listener works.
+
+## 4. Setting Up a Netcat Listener
+
+Before a reverse connection can be received, the testing machine needs to start a listener.
+
+Example command:
+
+```bash
+nc -lvnp 443
+```
+
+This command tells Netcat to listen on port `443`.
+
+### Understanding the Command
+
+| Option | Meaning |
+|---|---|
+| `nc` | Starts Netcat |
+| `-l` | Enables listening mode |
+| `-v` | Enables verbose output |
+| `-n` | Disables DNS name resolution |
+| `-p` | Specifies the listening port |
+| `443` | Selected port number |
+
+### Example Output
+
+```text
+listening on [any] 443 ...
+```
+
+This means Netcat is waiting for an incoming connection on port 443.
+
+**Note:** The port number is an example. A suitable port must be selected according to the authorized lab environment and network configuration.
+
+Using a common port does not make a connection invisible or automatically bypass a firewall.
+
+## 5. Understanding a Reverse Shell Payload
+
+A reverse shell payload is designed to connect a target system back to a listener.
+
+Different payloads may use different methods and utilities.
+
+One example described in shell learning materials uses a technique involving a **Named Pipe (FIFO)** and Netcat.
+
+For safety, this section explains the components without providing a ready-to-run command that creates remote shell access.
+
+### A. `rm -f`
+
+This command removes a file if it exists.
+
+- `rm` means remove.
+- `-f` means force removal without asking for confirmation.
+
+### B. `mkfifo`
+
+This command creates a named pipe.
+
+A named pipe is a special file that allows processes to communicate with each other.
+
+FIFO stands for **First In, First Out**.
+
+### C. `cat`
+
+The `cat` command can read data from a file or named pipe.
+
+In a pipe-based communication setup, it can be used to receive input.
+
+### D. `sh -i`
+
+The `sh` command starts a shell.
+
+The `-i` option starts it in interactive mode.
+
+An interactive shell allows a user to enter commands and receive responses.
+
+### E. `2>&1`
+
+This is a shell redirection operation.
+
+It redirects standard error (file descriptor 2) to standard output (file descriptor 1).
+
+This allows error messages to be included with normal command output.
+
+### F. Netcat
+
+Netcat can send and receive data over a network connection.
+
+In a reverse shell setup, it can be part of the communication path between the target and the listener.
+
+### G. Named Pipe Communication
+
+A named pipe can help connect the input and output streams of different processes.
+
+This is why named pipes are sometimes used in reverse shell techniques.
+
+## 6. What Happens When a Reverse Shell Connects?
+
+When an authorized reverse shell connection is successfully established, the listener may display information about the incoming connection.
+
+Illustrative output:
+
+```text
+listening on [any] 443 ...
+connect to [10.4.99.209] from (UNKNOWN) [10.10.13.37] 59964
+```
+
+### Understanding the Output
+
+| Information | Meaning |
+|---|---|
+| `10.4.99.209` | IP address of the listening machine |
+| `10.10.13.37` | IP address of the connecting machine |
+| `59964` | Example source port used by the connecting machine |
+| `443` | Listening port |
+
+The IP addresses above are examples from a lab scenario.
+
+If the session provides an interactive shell, the testing machine may be able to execute commands on the target system using the permissions of the account running that shell.
+
+**Important:** A successful TCP connection alone does not guarantee that an interactive shell has been established.
+
+## 7. Why Are Reverse Shells Used?
+
+Reverse shells are studied because they demonstrate how remote command access can work.
+
+During authorized penetration testing, they help security testers understand:
+
+- Remote command execution.
+- Network connection direction.
+- Firewall behavior.
+- Access permissions.
+- Post-exploitation risks.
+- Security monitoring and detection.
+
+Attackers may also misuse reverse shells to gain unauthorized access to systems.
+
+## 8. Why Can Reverse Shells Be Dangerous?
+
+A successful unauthorized reverse shell may allow an attacker to interact with a compromised system.
+
+The possible impact depends on the permissions and access available.
+
+Examples include:
+
+- Reading sensitive files.
+- Collecting system information.
+- Running unauthorized commands.
+- Attempting privilege escalation.
+- Accessing other systems on a network.
+- Maintaining unauthorized access.
+
+## 9. How Can Security Teams Detect Reverse Shell Activity?
+
+Security teams can monitor different types of activity to identify suspicious connections.
+
+### A. Unexpected Outbound Connections
+
+Monitor systems that suddenly connect to unfamiliar external IP addresses.
+
+### B. Suspicious Processes
+
+Investigate unusual processes that create network connections.
+
+For example, a shell process unexpectedly communicating with a remote IP address may deserve investigation.
+
+### C. Unusual Network Ports
+
+Monitor unexpected outbound connections, including connections to ports commonly used by other services.
+
+Remember that port numbers alone do not prove malicious activity.
+
+### D. Firewall Monitoring
+
+Use firewall rules to control which systems can establish outbound connections.
+
+### E. Endpoint Monitoring
+
+EDR and other endpoint security tools can help identify suspicious process activity and unexpected network communication.
+
+## 10. Reverse Shell vs Bind Shell
+
+| Feature | Reverse Shell | Bind Shell |
+|---|---|---|
+| Connection initiator | Target system | Remote client |
+| Listener location | Testing machine | Target system |
+| Connection direction | Target connects back | Client connects to target |
+| Main concept | Connect-back connection | Waiting service on target |
+| Network consideration | Outbound connection from target | Inbound connection to target |
+
+The biggest difference is the direction in which the connection starts.
+
+## 11. Important Terms
+
+| Term | Meaning |
+|---|---|
+| Reverse Shell | A shell connection initiated by the target system |
+| Connect Back Shell | Another name for a reverse shell |
+| Netcat | A network utility for sending and receiving data |
+| Listener | A program waiting for an incoming connection |
+| Payload | A command or program that performs an action |
+| Port | A logical communication endpoint |
+| Named Pipe | A special file used for communication between processes |
+| FIFO | First In, First Out |
+| Interactive Shell | A shell that accepts user commands interactively |
+| Outbound Connection | A connection initiated from a local system to another system |
+
+## 12. Knowledge Check
+
+1. What is a Reverse Shell?
+2. Why is it also called a Connect Back Shell?
+3. Which machine initiates the connection in a reverse shell?
+4. What is the purpose of a listener?
+5. Which tool is commonly used to set up a reverse shell listener?
+6. What does the `-l` option do in Netcat?
+7. What is the purpose of the `-v` option?
+8. What does the `-n` option do?
+9. What is a reverse shell payload?
+10. What is a named pipe?
+11. What does `sh -i` mean?
+12. What does `2>&1` do?
+13. What is the difference between a reverse shell and a bind shell?
+14. How can security teams detect suspicious reverse shell activity?
+
+## 13. Key Takeaways
+
+- A reverse shell is a remote shell connection initiated by the target system.
+- It is also known as a Connect Back Shell.
+- The testing machine starts a listener and waits for a connection.
+- Netcat is a commonly used network utility for setting up listeners.
+- A payload is used to establish the connection and provide the intended functionality.
+- Named pipes can be used for communication between processes.
+- A successful connection does not always mean an interactive shell is available.
+- Reverse shells can be misused to gain unauthorized remote access.
+- Security teams monitor network connections and suspicious processes to detect them.
+
+## Conclusion
+
+Reverse Shell is an important concept in cybersecurity and penetration testing.
+
+It helps us understand how a target system can initiate a connection to another machine and how remote shell access can work.
+
+Understanding listeners, payloads, network connections, and shell behavior will help you learn more advanced cybersecurity concepts.
+
+Always practice these techniques in your own lab or an environment where you have permission.
+
+**Next Topic: 03 – Bind Shell**
