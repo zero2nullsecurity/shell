@@ -21,16 +21,14 @@ By completing this module, you will learn:
 
 ## Module Structure
 
-| No. | Topic | File |
+| No. | Topic | Module |
 |---|---|---|
-| 01 | Introduction to Shell & Shell Overview | [01-Introduction-to-Shell.md](01-Introduction-to-Shell.md) |
-| 02 | Reverse Shell | [02-Reverse-Shell.md](02-Reverse-Shell.md) |
-| 03 | Bind Shell | [03-Bind-Shell.md](03-Bind-Shell.md) |
-| 04 | Shell Listeners | [04-Shell-Listeners.md](04-Shell-Listeners.md) |
-| 05 | Shell Payloads | [05-Shell-Payloads.md](05-Shell-Payloads.md) |
-| 06 | Web Shell | [06-Web-Shell.md](06-Web-Shell.md) |
-| 07 | Practical Tasks | [07-Practical-Task.md](07-Practical-Task.md) |
-| 08 | Conclusion | [08-Conclusion.md](08-Conclusion.md) |
+| 01 | Introduction to Shell & Shell Overview | [Module 01 – Introduction to Shell](./Module%2001%20%E2%80%93%20Introduction%20to%20Shell) |
+| 02 | Reverse Shell | [Module 02 – Reverse Shell](./Module%2002%20%E2%80%93%20Reverse%20Shell) |
+| 03 | Bind Shell | [Module 03 – Bind Shell](./Module%2003%20%E2%80%93%20Bind%20Shell) |
+| 04 | Shell Listeners | [Module 04 – Shell Listeners](./Module%2004%20%E2%80%93%20Shell%20Listeners) |
+| 05 | Shell Payloads | [Module 05 – Shell Payloads](./Module%2005%20%E2%80%93%20Shell%20Payloads) |
+| 06 | Web Shell | [Module 06 – Web Shell](./Module%2006%20%E2%80%93%20Web%20Shell) |
 
 ## Prerequisites
 
