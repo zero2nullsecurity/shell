@@ -1,0 +1,240 @@
+# Module 01 – Introduction to Shell
+
+## 1. What is a Shell?
+
+A **Shell** is a program that allows a user to interact with an operating system.
+
+In simple words, a shell works like a communication bridge between the user and the operating system.
+
+When we enter a command, the shell reads that command, understands what we want to do, and asks the operating system to perform the task.
+
+For example, when we enter:
+
+```bash
+ls
+```
+
+The shell processes the command and displays the files and folders in the current directory (on Linux).
+
+### Simple Example
+
+Imagine you want to open a folder on your computer.
+
+You can do this using a graphical interface by clicking the folder.
+
+You can also use a shell by entering a command:
+
+```bash
+cd Documents
+```
+
+Both methods help you interact with the operating system, but they use different interfaces.
+
+## 2. Types of Shell Interfaces
+
+Users can interact with an operating system in different ways.
+
+### A. Graphical User Interface (GUI)
+
+A GUI allows users to interact with a computer using graphical elements such as:
+
+- Windows
+- Icons
+- Menus
+- Buttons
+- Mouse clicks
+
+**Example:** Opening File Explorer in Windows or a file manager in Linux.
+
+### B. Command-Line Interface (CLI)
+
+A CLI allows users to interact with an operating system by typing commands.
+
+Instead of clicking buttons, users enter commands through a terminal.
+
+**Examples:**
+
+```bash
+pwd
+ls
+cd
+mkdir
+```
+
+In cybersecurity and Linux administration, command-line shells are widely used because they provide direct control over system operations.
+
+## 3. What is a Shell in Cybersecurity?
+
+In cybersecurity, the word **Shell** has an important meaning.
+
+It commonly refers to a command-line session that provides access to a computer system.
+
+For example, during an authorized penetration test, a security tester may obtain a shell on a target machine.
+
+This access can allow the tester to execute commands and inspect the system, depending on the permissions available.
+
+A shell session may be local or remote.
+
+- **Local Shell:** A command-line session on the system you are directly using.
+- **Remote Shell:** A command-line session that allows interaction with another computer over a network.
+
+A remote shell can be useful for system administration, security testing, and incident investigation.
+
+## 4. What Can an Attacker Do with Shell Access?
+
+If an attacker gains unauthorized shell access to a system, they may try to perform several activities.
+
+Understanding these activities helps cybersecurity professionals identify and prevent attacks.
+
+### A. Remote System Control
+
+Shell access may allow an attacker to execute commands on another computer remotely.
+
+For example, an attacker may try to:
+
+- View files and directories.
+- Check running processes.
+- Inspect system information.
+- Execute available programs.
+
+The level of control depends on the permissions of the shell session.
+
+### B. Privilege Escalation
+
+Sometimes, an attacker initially gains access with limited permissions.
+
+They may then try to find security weaknesses to gain higher privileges.
+
+This process is called **Privilege Escalation**.
+
+For example:
+
+- Initial access: A normal user account.
+- Higher access: An administrator or root account.
+
+The goal is to gain more control over the system than the initial account allows.
+
+### C. Data Exfiltration
+
+Data exfiltration means transferring data from a system without authorization.
+
+After obtaining shell access, an attacker may try to find and copy sensitive information.
+
+Examples include:
+
+- Personal documents.
+- Configuration files.
+- Database information.
+- Business documents.
+- Credentials and other sensitive files.
+
+Security professionals monitor unusual file access and data transfers to detect this activity.
+
+### D. Persistence and Maintenance Access
+
+Persistence means maintaining access to a compromised system, even after events such as a restart or the end of an initial session.
+
+An attacker may try to create unauthorized accounts or use malicious software to maintain access.
+
+Security teams investigate unexpected accounts, suspicious startup entries, and unauthorized changes to system configuration.
+
+### E. Post-Exploitation Activities
+
+Post-exploitation refers to activities performed after an attacker has gained access to a system.
+
+Depending on their goals and permissions, these activities may include:
+
+- Exploring the system.
+- Collecting system information.
+- Searching for sensitive data.
+- Attempting privilege escalation.
+- Looking for other systems on the network.
+
+Security professionals study these activities to understand the impact of an intrusion.
+
+### F. Accessing Other Systems on the Network (Pivoting)
+
+Sometimes, an attacker uses one compromised system as a starting point to reach other systems on the same network.
+
+This technique is called **Pivoting**.
+
+For example:
+
+Imagine an organization has three systems:
+
+- System A – A workstation.
+- System B – An internal server.
+- System C – A database server.
+
+If an attacker compromises System A, they may try to use it as a starting point to reach System B or System C.
+
+This can be dangerous because internal systems may not be directly accessible from the internet.
+
+Security teams use network segmentation, access controls, and monitoring to reduce this risk.
+
+## 5. Why Is Shell Important in Cybersecurity?
+
+Shell knowledge is important because many cybersecurity tools and tasks require command-line interaction.
+
+Security professionals use shells for:
+
+- System administration.
+- Network troubleshooting.
+- Penetration testing.
+- Security monitoring.
+- Incident response.
+- Digital forensics.
+- Automation and scripting.
+- Managing Linux and Windows systems.
+
+For example, a penetration tester may use a Linux shell to run security tools, while a SOC analyst may use a shell to investigate logs and system activity.
+
+## 6. Important Terms
+
+| Term | Simple Meaning |
+|---|---|
+| Shell | A program used to interact with an operating system |
+| GUI | A graphical way to interact with a computer |
+| CLI | A way to interact with a computer using commands |
+| Local Shell | A shell session on the local system |
+| Remote Shell | A shell session used to interact with another system over a network |
+| Privilege Escalation | Gaining higher permissions |
+| Data Exfiltration | Unauthorized transfer of data |
+| Persistence | Maintaining access to a system |
+| Post-Exploitation | Activities performed after gaining system access |
+| Pivoting | Using one compromised system to reach other systems |
+
+## 7. Knowledge Check
+
+Answer these questions to test your understanding.
+
+1. What is a shell?
+2. How does a shell communicate with an operating system?
+3. What is the difference between GUI and CLI?
+4. What is a local shell?
+5. What is a remote shell?
+6. What can an attacker do after obtaining unauthorized shell access?
+7. What is privilege escalation?
+8. What is data exfiltration?
+9. What is persistence?
+10. What is pivoting?
+11. Why is shell knowledge important in cybersecurity?
+
+## 8. Key Takeaways
+
+- A shell allows users to interact with an operating system.
+- A command-line shell processes commands entered by a user.
+- GUI uses graphical elements, while CLI uses text commands.
+- Shell access can be local or remote.
+- Attackers may misuse shell access to control systems, steal data, or reach other systems.
+- Cybersecurity professionals use shell knowledge for administration, security testing, monitoring, and incident response.
+
+## Conclusion
+
+A shell is one of the basic concepts you need to understand before learning Linux administration and cybersecurity tools.
+
+It allows users to communicate with an operating system through commands. In cybersecurity, shell access is especially important because it can provide direct access to system operations.
+
+In the next module, we will explore different types of shells and understand how they work.
+
+**Next Module: 02 – Types of Shells**
